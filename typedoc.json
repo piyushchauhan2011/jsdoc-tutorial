@@ -1,0 +1,11 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "tsconfig": "tsconfig.json",
+  "name": "Hotel API",
+  "readme": "README.md",
+  "excludeExternals": true,
+  "exclude": ["**/*.test.js"]
+}

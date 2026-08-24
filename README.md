@@ -11,7 +11,7 @@ writing any TypeScript application code. See [SPEC.md](./SPEC.md) for the full r
 - JSDoc + hand-written `.d.ts` files for types, checked with `tsc --noEmit`
 - ESLint (flat config) + Prettier
 - Docker Compose for local Postgres
-- JSDoc-generated HTML documentation
+- TypeDoc-generated HTML documentation
 
 ## Getting started
 
@@ -39,18 +39,18 @@ curl http://localhost:3000/hotels
 
 ## Scripts
 
-| Script                         | Purpose                                        |
-| ------------------------------ | ---------------------------------------------- |
-| `pnpm dev`                     | Run the server with `node --watch`             |
-| `pnpm start`                   | Run the server                                 |
-| `pnpm lint` / `lint:fix`       | Lint (and fix) with ESLint                     |
-| `pnpm format` / `format:check` | Format (or check formatting) with Prettier     |
-| `pnpm typecheck`               | Type-check `.js` files via `tsc --noEmit`      |
-| `pnpm test`                    | Run tests with the built-in Node test runner   |
-| `pnpm migrate`                 | Run Knex migrations                            |
-| `pnpm migrate:rollback`        | Roll back the last migration batch             |
-| `pnpm seed`                    | Run Knex seeds                                 |
-| `pnpm run docs`                | Generate HTML API docs from JSDoc into `docs/` |
+| Script                         | Purpose                                          |
+| ------------------------------ | ------------------------------------------------ |
+| `pnpm dev`                     | Run the server with `node --watch`               |
+| `pnpm start`                   | Run the server                                   |
+| `pnpm lint` / `lint:fix`       | Lint (and fix) with ESLint                       |
+| `pnpm format` / `format:check` | Format (or check formatting) with Prettier       |
+| `pnpm typecheck`               | Type-check `.js` files via `tsc --noEmit`        |
+| `pnpm test`                    | Run tests with the built-in Node test runner     |
+| `pnpm migrate`                 | Run Knex migrations                              |
+| `pnpm migrate:rollback`        | Roll back the last migration batch               |
+| `pnpm seed`                    | Run Knex seeds                                   |
+| `pnpm run docs`                | Generate HTML API docs with TypeDoc into `docs/` |
 
 ## Project structure
 
@@ -85,8 +85,8 @@ autocomplete, and inline type errors as you type.
 
 ## Documentation
 
-API documentation is generated from JSDoc comments in `src/` using the
-[jsdoc](https://jsdoc.app/) CLI with the `clean-jsdoc-theme` template:
+API documentation is generated from JSDoc comments in `src/` using
+[TypeDoc](https://typedoc.org/), configured in `typedoc.json`:
 
 ```bash
 pnpm run docs
@@ -98,9 +98,12 @@ pnpm run docs
 This writes a static documentation site to `docs/`. Open `docs/index.html` in a browser
 to view it.
 
-Note: the `jsdoc` CLI uses an older type-expression grammar than TypeScript's JSDoc
-support, so it can't parse some of the TS-flavored annotations used for type checking
-(`@param {import('express').Request} req`, indexed types, generics, etc.) and will log
-`ERROR: Unable to parse a tag's type expression ...` for those — this is expected and
-does not stop the docs from being generated; it just means those specific type
-annotations show up as plain text on the docs pages.
+TypeDoc uses the real TypeScript compiler to read JSDoc comments — the same engine that
+powers `pnpm typecheck` — so it fully understands `import('module').Type`, generics, and
+indexed-access types instead of choking on them like the older `jsdoc` CLI does.
+
+**Why `typescript` is pinned to `6.0.x` instead of the newest `7.x`:** TypeDoc's compiler
+integration doesn't yet support TypeScript 7 (the new native/Go-based compiler changed
+some of the API surface TypeDoc relies on, e.g. `ts.SyntaxKind`) — it crashes outright
+against 7.x. `6.0.x` is the newest release TypeDoc supports, and has every JSDoc
+type-checking feature this project uses, so `pnpm typecheck` behaves identically.

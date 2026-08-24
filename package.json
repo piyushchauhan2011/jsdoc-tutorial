@@ -20,7 +20,7 @@
     "migrate:rollback": "knex migrate:rollback",
     "migrate:make": "knex migrate:make",
     "seed": "knex seed:run",
-    "docs": "jsdoc -c jsdoc.config.json"
+    "docs": "typedoc"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
@@ -32,11 +32,10 @@
     "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.2.0",
-    "clean-jsdoc-theme": "^5.1.1",
     "eslint": "^10.9.0",
     "globals": "^17.11.0",
-    "jsdoc": "^4.0.5",
     "prettier": "^3.9.6",
-    "typescript": "^7.0.2"
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
   }
 }
