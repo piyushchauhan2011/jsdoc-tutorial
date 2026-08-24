@@ -1,0 +1,28 @@
+{
+  "source": {
+    "include": ["src", "types", "README.md"],
+    "includePattern": ".+\\.js(doc|x)?$",
+    "excludePattern": "(^|\\/|\\\\)(node_modules|test)"
+  },
+  "plugins": ["plugins/markdown"],
+  "opts": {
+    "destination": "docs",
+    "recurse": true,
+    "readme": "README.md",
+    "template": "node_modules/clean-jsdoc-theme/dist",
+    "theme_opts": {
+      "title": "Hotel API Docs",
+      "menu": [
+        {
+          "title": "GitHub",
+          "link": "https://github.com",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "templates": {
+    "cleverLinks": true,
+    "monospaceLinks": true
+  }
+}
